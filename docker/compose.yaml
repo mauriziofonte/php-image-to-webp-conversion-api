@@ -89,7 +89,7 @@ services:
     pids_limit: 512
 
   web:
-    image: nginx:1.29.8
+    image: nginx:1.31.0
     restart: unless-stopped
     depends_on:
       - app
