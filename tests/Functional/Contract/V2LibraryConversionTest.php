@@ -111,15 +111,16 @@ final class V2LibraryConversionTest extends TestCase
      */
     public function testKeepsTheProbedCapabilitiesInTheConverterCacheDirectory(): void
     {
-        self::assertNotNull($this->locks);
-        $cache = $this->locks->path('converter-cache');
+        $locks = $this->locks;
+        self::assertNotNull($locks);
+        $cache = $locks->path('converter-cache');
 
         $response = $this->send(self::png(16, 16), '', ['CONVERTER_CACHE_DIR' => $cache]);
 
         self::assertSame(200, $response->getStatusCode(), (string) $response->getContent());
         self::assertDirectoryExists($cache);
         self::assertSame(0700, fileperms($cache) & 0777);
-        self::assertNotSame([], $this->locks->entries('converter-cache'), 'the library wrote its cache files');
+        self::assertNotSame([], $locks->entries('converter-cache'), 'the library wrote its cache files');
     }
 
     /**
