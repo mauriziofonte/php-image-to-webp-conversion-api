@@ -71,9 +71,9 @@ final class ComposerManifestTest extends TestCase
     {
         $require = self::section('require');
 
-        self::assertSame('^5.4.56 || ^6.4.50 || ^7.4.23 || ^8.1.11', $require['symfony/http-foundation'] ?? null);
+        self::assertSame('^5.4.59 || ^6.4.53 || ^7.4.27 || ~8.1.15 || ^8.2.2', $require['symfony/http-foundation'] ?? null);
         self::assertSame('^5.4.35 || ^6.4.3 || ^7.0.3 || ^8.0', $require['symfony/console'] ?? null);
-        self::assertSame('^5.6.1', $require['vlucas/phpdotenv'] ?? null);
+        self::assertSame('^5.8.1', $require['vlucas/phpdotenv'] ?? null);
         self::assertSame('^1.1 || ^2.0 || ^3.0', $require['psr/log'] ?? null);
         self::assertSame('*', $require['ext-json'] ?? null);
     }
